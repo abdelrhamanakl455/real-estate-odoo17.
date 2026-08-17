@@ -1,0 +1,52 @@
+<odoo>
+    <record id="property_history_view_tree" model="ir.ui.view">
+        <field name="name">property history tree</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id"/>
+                <field name="old_state"/>
+                <field name="new_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="property_history_view_form" model="ir.ui.view">
+        <field name="name">property history form</field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <sheet>
+
+                        <group string="General Info.">
+                            <field name="property_id"/>
+                            <field name="user_id"/>
+                        </group>
+
+                        <group string="Additional Info.">
+                            <field name="old_state" />
+                            <field name="new_state"/>
+                            <field name="reason"/>
+
+                        </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="property_history_action" model="ir.actions.act_window">
+        <field name="name">Property.History</field>
+        <field name="res_model">property.history</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="property_history_menu_item"
+        name="History"
+        parent="property_menu_item"
+        action="property_history_action"/>
+
+</odoo>
